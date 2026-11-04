@@ -56,7 +56,8 @@ for (const t of TIERS) slots[t] = { free: cfg.tiers[t].maxConcurrent || 4, waite
 const acquire = t => slots[t].free > 0 ? (slots[t].free--, Promise.resolve()) : new Promise(r => slots[t].waiters.push(r))
 const release = t => { const w = slots[t].waiters.shift(); if (w) w(); else slots[t].free++ }
 
-const managerOpts = (label, phase, schema) => ({ agentType: 'boss-manager', effort: cfg.manager.effort, label, phase, schema })
+// args.managerModel: one-off override when the manager model is unreachable (403); omit to use the agent file's model
+const managerOpts = (label, phase, schema) => ({ agentType: 'boss-manager', effort: cfg.manager.effort, label, phase, schema, ...(args.managerModel ? { model: args.managerModel } : {}) })
 
 async function runTasks(tasks, round) {
   const results = {}
@@ -72,8 +73,10 @@ async function runTasks(tasks, round) {
       const tier = TIERS.includes(t.tier) ? t.tier : TIERS[Math.min(1, TIERS.length - 1)]
       await acquire(tier)
       try {
+        // agent() throws (not null) when an employee never calls StructuredOutput; one throw would reject Promise.all and kill every sibling
         results[id] = await agent(`${t.prompt}\n\nAcceptance criteria: ${t.acceptance}${depText}`,
           { agentType: `boss-employee-${tier}`, effort: cfg.tiers[tier].effort, label: `r${round}:${tier}:${t.id}`, phase: 'Execute', schema: EMP })
+          .catch(e => ({ status: 'failed', summary: `agent error: ${String(e && e.message || e).slice(0, 300)}`, evidence: '', open_issues: 'employee ended without structured output; check its transcript and any files it wrote' }))
           || { status: 'failed', summary: 'agent returned nothing', evidence: '', open_issues: 'agent died or was skipped' }
       } finally { release(tier) }
     })()
