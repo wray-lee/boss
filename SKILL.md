@@ -43,6 +43,9 @@ The user picks the mode, e.g. `/boss subagent <task>`. Without one, use workflow
 
    Do not pre-plan the work for the manager.
    - **workflow mode:** read `boss.json`, then call `Workflow({scriptPath: "~/.claude/skills/boss/boss.workflow.js" (absolute path), args: {task, config: <boss.json object>, context}})`. When re-briefing, add `feedback`.
+    - **`config` is required** and must be the full `boss.json` object pasted inline (the script cannot read files). If it is missing, the run dies instantly with `undefined is not an object (evaluating 'cfg.tiers')` and no agent starts; re-launch with `config` added.
+    - The script only reads `task`, `config`, `context`, `feedback`, `managerModel`. There is no `acceptance` arg: put the acceptance criteria inside `context`.
+    - Optional `managerModel` (e.g. `"advance[1m]"`) overrides the manager model for this run when the configured one is unreachable (403).
    - **subagent mode:** make a single Agent call with `subagent_type: "boss-manager"`, `effort` set to the manager effort from `boss.json`, and no `model` parameter. The prompt is the brief above.
 
 2. **Wait.** Do not do the manager's or employees' work in the meantime. Do not SendMessage to a running manager or workflow agent. If the user adds requirements mid-run, keep them for step 4, or stop the run and re-brief.
