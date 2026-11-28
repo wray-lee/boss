@@ -160,8 +160,10 @@ boss/
 ├── boss.workflow.js      # ワークフロー実行エンジン：DAGスケジューラ
 ├── sync_agents.py        # boss.json から ~/.claude/agents/boss-*.md を自動生成
 ├── strip_agent_name.py   # PreToolUseフック：サブエージェント停止を防ぐ
-├── install.js            # bunx / npx 実行用クリーンインストーラー
-├── package.json          # パッケージ定義
+├── install.ts            # インストーラー TypeScript ソース
+├── install.js            # bunx / npx 用コンパイル済みエントリポイント
+├── tsconfig.json         # TypeScript コンパイル設定
+├── package.json          # パッケージ・ビルド定義
 ├── agents/               # プリセット済みエージェントテンプレート
 ├── LICENSE               # MIT ライセンス
 ├── assets/               # アーキテクチャおよびライフサイクルの高解像度SVG

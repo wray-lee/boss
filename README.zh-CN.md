@@ -160,8 +160,10 @@ boss/
 ├── boss.workflow.js      # Workflow 引擎：DAG 调度器、并发槽与复审轮询
 ├── sync_agents.py        # 从 boss.json 生成 ~/.claude/agents/boss-*.md
 ├── strip_agent_name.py   # PreToolUse 钩子：避免经理生成具名信箱代理导致卡住
-├── install.js            # bunx / npx 跨平台执行的干净安装器
-├── package.json          # CLI 执行入口配置
+├── install.ts            # 安装器 TypeScript 源码
+├── install.js            # 编译后的 bunx / npx 入口文件
+├── tsconfig.json         # TypeScript 编译配置
+├── package.json          # CLI 执行与构建配置
 ├── agents/               # 开箱即用的预构建智能体模板
 ├── LICENSE               # MIT 开源许可证
 ├── assets/               # 架构与工作流生命周期矢量 SVG 高清图

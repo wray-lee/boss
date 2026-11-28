@@ -160,8 +160,10 @@ boss/
 ├── boss.workflow.js      # Workflow mode: DAG runner, plan-execute-review loop
 ├── sync_agents.py        # Generates ~/.claude/agents/boss-*.md from boss.json
 ├── strip_agent_name.py   # PreToolUse hook preventing named agent stalls
-├── install.js            # Clean installer executed by bunx / npx
-├── package.json          # CLI executable definition for bunx / npx
+├── install.ts            # Clean installer source (TypeScript)
+├── install.js            # Compiled CLI entrypoint for bunx / npx
+├── tsconfig.json         # TypeScript compiler config
+├── package.json          # CLI executable & build definition
 ├── agents/               # Pre-built agent templates for out-of-the-box setup
 ├── LICENSE               # MIT License
 ├── assets/               # Architecture and workflow SVG diagrams
